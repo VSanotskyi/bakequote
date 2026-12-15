@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+if ! command -v pnpm >/dev/null 2>&1; then
+  printf '%s\n' 'BakeQuote requires pnpm for pre-commit checks. See README.md.' >&2
+  exit 1
+fi
+
+pnpm format:check
+pnpm lint
+pnpm typecheck

@@ -1,0 +1,16 @@
+/node_modules/
+/.next/
+/out/
+/coverage/
+/playwright-report/
+/test-results/
+/docs/uk/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+*.log
+.env*
+!.env.example
+.npmrc.local
+*.pem
+*.key
