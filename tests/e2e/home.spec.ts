@@ -10,6 +10,24 @@ test("serves the landing page with its heading and title", async ({ page }) => {
   await expect(page).toHaveTitle("BakeQuote - Cake Pricing Calculator");
 });
 
+test("serves the BakeQuote logo and uses it as the tab icon", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+
+  const logo = page.locator('main img[src="/icon.svg"]');
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute("alt", "");
+  await expect(logo).toHaveJSProperty("naturalWidth", 64);
+
+  const icon = page.locator('head link[rel="icon"]');
+  await expect(icon).toHaveAttribute("href", /^\/icon\.svg(?:\?|$)/);
+  const response = await request.get((await icon.getAttribute("href"))!);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("image/svg+xml");
+});
+
 test("fits a 320 px viewport without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/");
