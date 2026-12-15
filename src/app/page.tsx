@@ -13,7 +13,10 @@ export default function HomePage() {
           className="mb-5"
           unoptimized
         />
-        <h1 className="text-4xl font-semibold tracking-tight">BakeQuote</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">OvenBramble</h1>
+        <p className="mt-2 text-lg font-medium">
+          Pricing tools for home bakers
+        </p>
         <p className="text-muted-foreground mt-4 max-w-prose leading-relaxed">
           A cake pricing calculator for home bakers is in development. It will
           help you estimate ingredient and labor costs and turn them into a

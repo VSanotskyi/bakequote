@@ -2,7 +2,7 @@
 
 ## Current repository
 
-BakeQuote uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The exported `/` is the landing page.
+OvenBramble uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The exported `/` is the landing page.
 
 ```text
 src/
