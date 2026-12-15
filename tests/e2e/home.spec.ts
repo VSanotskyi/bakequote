@@ -5,12 +5,12 @@ test("serves the landing page with its heading and title", async ({ page }) => {
 
   expect(response?.status()).toBe(200);
   await expect(
-    page.getByRole("heading", { level: 1, name: "BakeQuote", exact: true }),
+    page.getByRole("heading", { level: 1, name: "OvenBramble", exact: true }),
   ).toBeVisible();
-  await expect(page).toHaveTitle("BakeQuote - Cake Pricing Calculator");
+  await expect(page).toHaveTitle("OvenBramble - Cake Pricing Calculator");
 });
 
-test("serves the BakeQuote logo and uses it as the tab icon", async ({
+test("serves the OvenBramble logo and uses it as the tab icon", async ({
   page,
   request,
 }) => {
@@ -45,6 +45,10 @@ test.describe("exported HTML with JavaScript disabled", () => {
 
   test("shows the calculator description", async ({ page }) => {
     await page.goto("/");
+
+    await expect(
+      page.getByText("Pricing tools for home bakers", { exact: true }),
+    ).toBeVisible();
 
     await expect(
       page.getByText(

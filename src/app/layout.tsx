@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BakeQuote - Cake Pricing Calculator",
+  title: "OvenBramble - Cake Pricing Calculator",
   description:
-    "BakeQuote is an upcoming cake pricing calculator for home bakers. Estimate ingredient and labor costs and turn them into a quote.",
+    "OvenBramble is an upcoming cake pricing calculator for home bakers. Estimate ingredient and labor costs and turn them into a quote.",
   robots: { index: false, follow: false },
 };
 

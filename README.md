@@ -1,6 +1,6 @@
-# BakeQuote
+# OvenBramble
 
-BakeQuote is a project for home bakers who price custom orders. The first planned calculator will help them price decorated cookies and copy a quote into a message to a customer.
+OvenBramble is a project for home bakers who price custom orders. The first planned calculator will help them price decorated cookies and copy a quote into a message to a customer.
 
 Today the repository contains a static landing page and browser smoke tests. The calculator, quote copying, recipe template, and public deployment are pending.
 

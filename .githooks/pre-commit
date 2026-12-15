@@ -2,7 +2,7 @@
 set -eu
 
 if ! command -v pnpm >/dev/null 2>&1; then
-  printf '%s\n' 'BakeQuote requires pnpm for pre-commit checks. See README.md.' >&2
+  printf '%s\n' 'OvenBramble requires pnpm for pre-commit checks. See README.md.' >&2
   exit 1
 fi
 
