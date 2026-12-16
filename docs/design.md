@@ -42,3 +42,24 @@ Map these roles to the existing shadcn theme variables in [globals.css](../src/a
 - At 320 px, 390 px, and 1280 px, verify readable layout, no horizontal scrolling, and clear primary action. Aim for at least 44 px-high controls, visible keyboard focus, at least 4.5:1 contrast for normal text, and at least 3:1 for field boundaries and focus indicators against adjacent surfaces. Use an opaque focus outline, not a translucent ring.
 - Labels remain visible after entry. Connect errors to their fields, do not signal errors by color alone, and announce copy feedback without moving focus. Test empty, invalid, valid, and copied states in the browser.
 - Check the [illustrative example](product.md#illustrative-example) end to end: 60 ordered, 72 baked, $2.38 per cookie, $28.56 per dozen, and $142.80 total. The product rules, not the mockup, determine what is calculated and copied.
+
+## Dark theme
+
+Use the same layout and semantic component tokens in both themes. Follow the device color scheme by default. A manual choice overrides it in the current browser and persists across languages and reloads. The theme is restored before paint when storage is available.
+
+| Role                     | Dark value |
+| ------------------------ | ---------- |
+| Canvas                   | `#211713`  |
+| Card and popover         | `#2B1E19`  |
+| Foreground               | `#FBEDDE`  |
+| Primary and focus        | `#F3A184`  |
+| Primary hover            | `#FFB89F`  |
+| Text on primary          | `#291811`  |
+| Quote and accent surface | `#3D2A23`  |
+| Muted surface            | `#33241E`  |
+| Supporting text          | `#D6B5A3`  |
+| Decorative divider       | `#594035`  |
+| Input boundary           | `#AD8C7A`  |
+| Validation               | `#FFADAA`  |
+
+Keep icons and English branding intact. Test the rendered focus outline on both palettes, contrast at field edges, and the header and form at 320 px with translated copy.

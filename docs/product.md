@@ -24,7 +24,7 @@ The [README](../README.md) describes what is available today. The rules below sp
 | Total packaging cost      | Packaging for the cookies the customer receives                  |
 | Target margin             | Percentage of selling price, from 0% inclusive to 100% exclusive |
 
-Order name and pickup date are optional. All money inputs and outputs use USD. The baker enters the hourly rate and target margin. Leave both for the baker to enter, with no suggested market values.
+Order name and pickup date are optional. All money inputs and outputs use USD, regardless of language. Localized decimal fields accept a single decimal comma or point. Enter amounts without thousands separators. The baker enters the hourly rate and target margin. Leave both for the baker to enter, with no suggested market values.
 
 ## Pricing rules
 
@@ -56,7 +56,7 @@ This demo uses illustrative numbers. See the [launch prerequisites](seo.md#launc
 
 ## Customer quote
 
-Use the ordered quantity and order total in the copied text. The illustrative example produces this exact message.
+Use the ordered quantity and order total in the copied text, formatted in the selected language. Keep the currency in USD. The illustrative example produces this exact message.
 
 > Hi! The total for 60 decorated cookies is $142.80. Let me know if you’d like to go ahead with the order.
 

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Copy } from "lucide-react";
+import { interpolate, type Locale, type Messages } from "@/i18n/locales";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,34 +25,39 @@ const empty: PricingFields = {
 
 const groups = [
   {
-    title: "Batch",
+    title: "batch",
     fields: [
-      { key: "ordered", label: "Quantity ordered", mode: "numeric" },
-      { key: "yield", label: "Yield per batch", mode: "numeric" },
+      { key: "ordered", mode: "numeric" },
+      { key: "yield", mode: "numeric" },
       {
         key: "ingredients",
-        label: "Ingredient cost per batch ($)",
         mode: "decimal",
       },
     ],
   },
   {
-    title: "Labor",
+    title: "labor",
     fields: [
-      { key: "hours", label: "Total labor time (hours)", mode: "decimal" },
-      { key: "rate", label: "Hourly rate ($)", mode: "decimal" },
+      { key: "hours", mode: "decimal" },
+      { key: "rate", mode: "decimal" },
     ],
   },
   {
-    title: "Packaging & margin",
+    title: "packagingMargin",
     fields: [
-      { key: "packaging", label: "Total packaging cost ($)", mode: "decimal" },
-      { key: "margin", label: "Target margin (%)", mode: "decimal" },
+      { key: "packaging", mode: "decimal" },
+      { key: "margin", mode: "decimal" },
     ],
   },
 ] as const;
 
-export function CookieCalculator() {
+export function CookieCalculator({
+  locale,
+  messages: t,
+}: {
+  locale: Locale;
+  messages: Messages;
+}) {
   const [fields, setFields] = useState(empty);
   const [touched, setTouched] = useState<
     Partial<Record<keyof PricingFields, true>>
@@ -63,9 +69,9 @@ export function CookieCalculator() {
   );
   const copyVersion = useRef(0);
 
-  const validation = validatePricing(fields);
+  const validation = validatePricing(fields, locale !== "en");
   const result = validation.ok ? calculatePricing(validation.values) : null;
-  const quote = result ? formatQuote(result, pickup) : null;
+  const quote = result ? formatQuote(result, pickup, locale, t) : null;
 
   function resetCopyStatus() {
     copyVersion.current++;
@@ -92,14 +98,14 @@ export function CookieCalculator() {
           onSubmit={(event) => event.preventDefault()}
         >
           <h2 id="order-details" className="mb-6 text-xl font-semibold">
-            Order details
+            {t.orderDetails}
           </h2>
           <div className="grid gap-6">
             {groups.map(({ title, fields: groupFields }) => (
               <fieldset key={title} className="min-w-0">
-                <legend className="mb-4 font-semibold">{title}</legend>
+                <legend className="mb-4 font-semibold">{t[title]}</legend>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {groupFields.map(({ key, label, mode }) => {
+                  {groupFields.map(({ key, mode }) => {
                     const id = "pricing-" + key;
                     const error =
                       touched[key] && !validation.ok
@@ -111,7 +117,7 @@ export function CookieCalculator() {
                         className="grid min-w-0 content-start gap-2"
                       >
                         <label htmlFor={id} className="text-sm/5 font-medium">
-                          {label}
+                          {t[key]}
                         </label>
                         <Input
                           id={id}
@@ -138,7 +144,7 @@ export function CookieCalculator() {
                             id={id + "-error"}
                             className="text-destructive text-sm/5"
                           >
-                            {error}
+                            {t[error]}
                           </p>
                         )}
                       </div>
@@ -148,11 +154,13 @@ export function CookieCalculator() {
               </fieldset>
             ))}
             <fieldset className="min-w-0 border-t pt-4">
-              <legend className="pr-2 text-sm/5 font-semibold">Optional</legend>
+              <legend className="pr-2 text-sm/5 font-semibold">
+                {t.optional}
+              </legend>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid min-w-0 gap-2">
                   <label htmlFor="order-name" className="text-sm/5 font-medium">
-                    Order name
+                    {t.orderName}
                   </label>
                   <Input
                     id="order-name"
@@ -166,7 +174,7 @@ export function CookieCalculator() {
                     htmlFor="pickup-date"
                     className="text-sm/5 font-medium"
                   >
-                    Pickup date
+                    {t.pickupDate}
                   </label>
                   <Input
                     id="pickup-date"
@@ -187,7 +195,7 @@ export function CookieCalculator() {
       <section aria-labelledby="quote-heading" className="min-w-0">
         <Card className="bg-quote-surface grid min-w-0 gap-4 p-4 md:p-6">
           <h2 id="quote-heading" className="text-xl font-semibold">
-            Quote
+            {t.quote}
           </h2>
           {result ? (
             <div className="grid min-w-0 gap-4 [overflow-wrap:anywhere]">
@@ -197,62 +205,61 @@ export function CookieCalculator() {
               <dl className="grid gap-4 tabular-nums">
                 <div>
                   <dt className="text-muted-foreground text-sm/5">
-                    Order total
+                    {t.orderTotal}
                   </dt>
                   <dd className="text-4xl/10 font-bold md:text-5xl/[3.25rem]">
-                    {formatUsd(result.total)}
+                    {formatUsd(result.total, locale)}
                   </dd>
                 </div>
                 <div className="grid grid-cols-2 gap-4 border-t pt-4">
                   <div>
                     <dt className="text-muted-foreground text-sm/5">
-                      Per cookie
+                      {t.perCookie}
                     </dt>
                     <dd className="font-semibold">
-                      {formatUsd(result.perCookie)}
+                      {formatUsd(result.perCookie, locale)}
                     </dd>
                   </div>
                   <div>
                     <dt className="text-muted-foreground text-sm/5">
-                      Per dozen
+                      {t.perDozen}
                     </dt>
                     <dd className="font-semibold">
-                      {formatUsd(result.perDozen)}
+                      {formatUsd(result.perDozen, locale)}
                     </dd>
                   </div>
                 </div>
               </dl>
               <p className="text-muted-foreground text-sm/5 tabular-nums">
-                {formatQuantity(result.batches) +
-                  (result.batches === 1n ? " batch" : " batches") +
-                  " · " +
-                  formatQuantity(result.baked) +
-                  " baked · " +
-                  formatQuantity(result.ordered) +
-                  " ordered"}
+                {interpolate(
+                  result.batches === 1n ? t.productionOne : t.productionMany,
+                  {
+                    batches: formatQuantity(result.batches, locale),
+                    baked: formatQuantity(result.baked, locale),
+                    ordered: formatQuantity(result.ordered, locale),
+                  },
+                )}
               </p>
             </div>
           ) : (
-            <p className="text-muted-foreground text-sm/5">
-              Fill in the order details to see your quote.
-            </p>
+            <p className="text-muted-foreground text-sm/5">{t.emptyQuote}</p>
           )}
           <Button
             type="button"
             disabled={!result}
             onClick={() => void copyQuote()}
-            className="w-full"
+            className="w-full py-2"
           >
-            <Copy aria-hidden="true" /> Copy quote
+            <Copy aria-hidden="true" /> {t.copyQuote}
           </Button>
           <p
             role="status"
             className={copyStatus === "idle" ? "sr-only" : "text-sm/5"}
           >
             {copyStatus === "copied"
-              ? "Quote copied."
+              ? t.copied
               : copyStatus === "failed"
-                ? "Couldn’t copy the quote. Select and copy the text below."
+                ? t.copyFailed
                 : ""}
           </p>
           {copyStatus === "failed" && (
