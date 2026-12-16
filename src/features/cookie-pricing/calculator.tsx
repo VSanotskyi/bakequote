@@ -5,7 +5,7 @@ import { Copy } from "lucide-react";
 import { interpolate, type Locale, type Messages } from "@/i18n/locales";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { DateInput, Input } from "@/components/ui/input";
 import {
   calculatePricing,
   normalizeRecipeFields,
@@ -283,9 +283,8 @@ export function CookieCalculator({
                   >
                     {t.pickupDate}
                   </label>
-                  <Input
+                  <DateInput
                     id="pickup-date"
-                    type="date"
                     value={pickup}
                     onChange={(event) => {
                       setPickup(event.target.value);
