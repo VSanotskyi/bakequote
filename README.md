@@ -38,7 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Build and host
 
-Run `pnpm build` to generate `out/`, a Next.js static export that any static host can serve. The planned production host is [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/), serving that directory without a Worker script. Local development does not depend on Cloudflare.
+Run `pnpm build` to generate `out/`, a Next.js static export that any static host can serve. The planned production host is [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/), serving that directory without a Worker script. Local development does not depend on Cloudflare. See the [Workers Builds settings](docs/seo.md#workers-builds-settings) for the Git-connected deployment.
 
 Previews use `noindex`. For the custom domain, canonical URL, sitemap, and indexing checks, see the [launch checklist](docs/seo.md#launch-checklist).
 

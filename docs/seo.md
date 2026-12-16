@@ -6,7 +6,25 @@ The static calculator at `/` exports a title, description, social sharing text, 
 
 ## Hosting and budget
 
-The planned host is Cloudflare Workers Static Assets serving the Next.js export from `out/` without a Worker script or other server code. Hosting and SEO tools have a $0 budget. Domain costs are separate. [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
+[Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) serves the Next.js export from `out/` without a Worker script. [`wrangler.json`](../wrangler.json) configures asset routing and serves the exported 404 page for unknown URLs. Hosting and SEO tools have a $0 budget; domain costs are separate.
+
+### Workers Builds settings
+
+For the [Git-connected Worker](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/), use these dashboard settings:
+
+| Setting                     | Value                                                |
+| --------------------------- | ---------------------------------------------------- |
+| Worker name                 | `ovenbramble` (must match `name` in `wrangler.json`) |
+| Repository                  | `VSanotskyi/ovenbramble`                             |
+| Production branch           | `main`                                               |
+| Root directory              | Repository root (leave blank or use `/`)             |
+| Build command               | `pnpm build`                                         |
+| Deploy command              | `npx wrangler deploy`                                |
+| Preview command, if enabled | `npx wrangler preview`                               |
+
+The build reads the Node version from [`.node-version`](../.node-version) and the exact pnpm version from [`package.json`](../package.json). No app secrets, Worker runtime, or external bindings are required.
+
+To validate the static asset deployment locally without uploading it, run `pnpm build` followed by `npx wrangler deploy --dry-run`. A Cloudflare deployment using the current build still contains `noindex, nofollow`. Confirm the production domain and finish the launch checklist before enabling indexing.
 
 ## Launch page
 
