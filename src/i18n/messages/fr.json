@@ -53,5 +53,5 @@
   "exampleCost": "La commande coûte 114 USD : 36 USD d’ingrédients (3 × 12), 72 USD de main-d’œuvre (3 heures × 24) et 6 USD d’emballage.",
   "exampleTotal": "Total de la commande : 142,80 USD. Pour une marge de 20 %, divisez 114 par 0,80, puis par 60. Arrondissez au cent supérieur : 2,38 USD par biscuit, soit 28,56 USD par douzaine.",
   "guideNote": "La marge est la part du prix de vente qui reste après déduction des coûts. Cet exemple n’est pas un tarif conseillé. Les taxes, la livraison et les frais ne sont pas inclus.",
-  "metaDescription": "Calculez le prix de vos biscuits décorés à partir des ingrédients, du temps de travail, de l’emballage et de la marge. Obtenez le prix à l’unité et à la douzaine, puis copiez votre devis."
+  "metaDescription": "Calculateur gratuit pour biscuits décorés. Calculez le prix à l’unité et à la douzaine selon vos coûts, puis copiez le devis. Sans inscription."
 }

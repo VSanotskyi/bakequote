@@ -53,5 +53,5 @@
   "exampleCost": "Die Bestellung kostet in der Herstellung 114 USD: 36 USD für Zutaten (3 × 12), 72 USD für Arbeit (3 Stunden × 24) und 6 USD für Verpackung.",
   "exampleTotal": "Gesamtpreis: 142,80 USD. Für 20 % Marge teilst du 114 durch 0,80 und dann durch 60. Auf den nächsten Cent aufgerundet sind das 2,38 USD pro Keks oder 28,56 USD pro Dutzend.",
   "guideNote": "Die Marge ist der Anteil des Verkaufspreises, der nach Abzug der Kosten übrig bleibt. Das Beispiel ist keine Preisempfehlung. Steuern, Lieferung und Gebühren sind nicht enthalten.",
-  "metaDescription": "Kalkuliere verzierte Kekse mit Zutatenkosten, Arbeitszeit, Verpackung und Marge. Sieh den Preis pro Keks und pro Dutzend und kopiere dein Angebot."
+  "metaDescription": "Kostenloser Preisrechner für verzierte Kekse. Berechne den Preis pro Keks und pro Dutzend und kopiere ein Angebot. Ohne Anmeldung."
 }

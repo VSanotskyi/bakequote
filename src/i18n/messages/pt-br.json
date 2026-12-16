@@ -53,5 +53,5 @@
   "exampleCost": "O pedido custa 114 USD para produzir: 36 de ingredientes (3 × 12), 72 de mão de obra (3 horas × 24) e 6 de embalagem.",
   "exampleTotal": "O total é de 142,80 USD. Para uma margem de 20%, divida 114 por 0,80 e depois por 60. Arredonde para cima: 2,38 USD por biscoito, ou 28,56 USD por dúzia.",
   "guideNote": "A margem é a parte do preço de venda que sobra depois de cobrir os custos. Este exemplo não é uma sugestão de preço. Impostos, entrega e taxas não estão incluídos.",
-  "metaDescription": "Calcule quanto cobrar por biscoitos decorados com base nos seus custos e na sua margem. Veja o preço por unidade e por dúzia e copie o orçamento."
+  "metaDescription": "Calculadora grátis para biscoitos decorados. Calcule o preço por unidade e por dúzia com seus custos e sua margem. Copie o orçamento sem cadastro."
 }
