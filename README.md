@@ -36,6 +36,7 @@ Use Conventional Commits in English. Start with an imperative subject, for examp
 ## Documentation
 
 - [Product](docs/product.md) - MVP inputs, pricing rules, customer quote, and recipe template.
+- [Design](docs/design.md) - approved visual direction, tokens, and UI acceptance checks.
 - [Architecture](docs/architecture.md) - current tree and proposed calculator structure.
 - [Roadmap](docs/roadmap.md) - stages, dependencies, and readiness criteria.
 - [SEO](docs/seo.md) - production and preview requirements, release checks, and Search Console.

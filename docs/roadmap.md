@@ -8,7 +8,7 @@ The static foundation is in place. See the [README](../README.md) for the curren
 
 - **Goal** - let a baker price a decorated-cookie order and copy a quote they can send.
 - **Scope** - implement the [calculator](product.md#calculator-inputs) and [customer quote](product.md#customer-quote) as separate reviewable changes if useful.
-- **Depends on** - the existing static foundation and the finalized [pricing rules](product.md#pricing-rules). The [real-order validation step](seo.md#launch-prerequisites) is required for launch and can proceed alongside implementation.
+- **Depends on** - the existing static foundation, the finalized [pricing rules](product.md#pricing-rules), and the approved [design direction](design.md). The [real-order validation step](seo.md#launch-prerequisites) is required for launch and can proceed alongside implementation.
 - **Ready when** - the [planned calculator tests](development.md#planned-calculator-tests) pass for calculation and copying, and the static build supports the workflow on mobile and with a keyboard.
 - **Deferred** - the recipe template follows this workflow.
 
