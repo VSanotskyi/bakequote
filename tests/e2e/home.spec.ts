@@ -329,3 +329,42 @@ test("uses the same recipe across languages without changing the currency", asyn
   );
   await expect(page.getByLabel("Yield per batch")).toHaveValue("28");
 });
+
+test("keeps the native pickup date aligned with the other field on narrow screens", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/uk/");
+  const orderName = page.getByLabel("Назва замовлення");
+  const date = page.getByLabel("Дата самовивозу");
+  const frame = page.locator("[data-slot=date-input-frame]");
+  await expect(date).toHaveAttribute("type", "date");
+  await expect(date).toHaveValue("");
+
+  for (const width of [320, 375, 390]) {
+    await page.setViewportSize({ width, height: 812 });
+    await date.fill("2026-12-16");
+    await expect(date).toHaveValue("2026-12-16");
+    await expect(date).toHaveCSS("padding-left", "0px");
+    await expect(date).toHaveCSS("padding-right", "0px");
+
+    const nameBounds = (await orderName.boundingBox())!;
+    const frameBounds = (await frame.boundingBox())!;
+    const dateBounds = (await date.boundingBox())!;
+    expect(frameBounds.x).toBeCloseTo(nameBounds.x);
+    expect(frameBounds.width).toBeCloseTo(nameBounds.width);
+    expect(frameBounds.height).toBeCloseTo(nameBounds.height);
+    expect(dateBounds.x).toBeGreaterThanOrEqual(frameBounds.x);
+    expect(dateBounds.x + dateBounds.width).toBeLessThanOrEqual(
+      frameBounds.x + frameBounds.width + 0.5,
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
+
+  await orderName.focus();
+  await page.keyboard.press("Tab");
+  await expect(date).toBeFocused();
+  await expect(frame).toHaveCSS("outline-style", "solid");
+});
