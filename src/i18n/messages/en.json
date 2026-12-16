@@ -53,5 +53,5 @@
   "exampleCost": "$114 to make the order. Budget $36 for ingredients (3 × $12), $72 for labor (3 hours × $24), and $6 for packaging.",
   "exampleTotal": "$142.80 for the order. At a 20% target margin, divide $114 by 0.80, then divide by 60 and round up to $2.38 per cookie. That’s $28.56 per dozen.",
   "guideNote": "Margin is the share of the selling price left after costs, not a percentage added to cost. This example is not a suggested rate. The calculator excludes taxes, delivery, and fees.",
-  "metaDescription": "Price custom decorated cookies using ingredients, labor, packaging, and margin. See your price per cookie and per dozen, and copy a customer quote."
+  "metaDescription": "Free decorated cookie pricing calculator. Use your costs and margin to find a price per cookie and per dozen, then copy a customer quote. No sign-up."
 }

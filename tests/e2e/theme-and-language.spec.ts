@@ -93,3 +93,16 @@ test("calculates and copies the same USD total from comma decimals in German", a
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
 });
+
+test("does not advertise indexable preview URLs in crawl files", async ({
+  request,
+}) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBe(true);
+  const directives = await robots.text();
+  expect(directives).toMatch(/Allow: \/(?:\r?\n|$)/i);
+  expect(directives).not.toMatch(/^Sitemap:/im);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).not.toContain("<loc>");
+});

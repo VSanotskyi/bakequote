@@ -53,5 +53,5 @@
   "exampleCost": "Preparar el pedido cuesta 114 USD: 36 de ingredientes (3 × 12), 72 de mano de obra (3 horas × 24) y 6 de empaque.",
   "exampleTotal": "El total es de 142,80 USD. Para un margen del 20 %, divide 114 entre 0,80 y luego entre 60. Redondea hacia arriba a 2,38 USD por galleta, o 28,56 USD por docena.",
   "guideNote": "El margen es la parte del precio de venta que queda tras cubrir los costos. Este ejemplo no es una tarifa recomendada. No incluye impuestos, envío ni comisiones.",
-  "metaDescription": "Calcula cuánto cobrar por galletas decoradas según tus costos y tu margen. Consulta el precio por galleta y por docena, y copia el presupuesto."
+  "metaDescription": "Calculadora gratis para galletas decoradas. Calcula el precio por unidad y por docena con tus costes y tu margen. Copia el presupuesto sin registrarte."
 }
