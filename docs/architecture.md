@@ -2,14 +2,18 @@
 
 ## Current repository
 
-OvenBramble uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The exported `/` serves the decorated-cookie pricing calculator.
+OvenBramble uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The decorated-cookie pricing calculator is exported at `/` and five language routes enumerated in `src/i18n/locales.ts`. The English route group and localized root layout set the document language before hydration.
 
 ```text
 src/
   app/
     globals.css
-    layout.tsx
-    page.tsx
+    (english)/
+    [locale]/
+  i18n/
+    locales.ts
+    dictionaries.ts
+    messages/
   components/ui/
     button.tsx
     card.tsx
@@ -32,7 +36,7 @@ tsconfig.typecheck.json
 .github/workflows/ci.yml
 ```
 
-`layout.tsx` owns the current metadata and loads the Tailwind CSS theme. `page.tsx` composes the page and its calculator feature. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest discovers co-located tests in `src/` and tests in `tests/unit/`.
+The route layouts use `src/components/page-shell.tsx` for localized metadata and the document shell. Route pages call the shared calculator page. Each route loads only its message dictionary; the browser stores a manual theme preference, not order inputs. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest discovers co-located tests in `src/` and tests in `tests/unit/`.
 
 ## Feature boundaries
 

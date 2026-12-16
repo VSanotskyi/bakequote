@@ -6,7 +6,7 @@
 
 OvenBramble helps you price a custom order of decorated cookies. Enter your batch yield, ingredient costs, labor, packaging, and target margin. You'll get a price per cookie, a price per dozen, and a quote you can copy into a message to your customer.
 
-The calculator runs in your browser. No account is required, and order details aren't uploaded.
+The calculator runs in your browser. No account is required, and order details aren't uploaded. Choose English, Ukrainian, Spanish, French, German, or Brazilian Portuguese. Prices stay in USD. The theme follows your device until you choose light or dark.
 
 **Status:** The calculator and quote copying are ready to try locally. The public launch and saved recipe templates are still ahead.
 

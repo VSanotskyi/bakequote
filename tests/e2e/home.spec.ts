@@ -126,6 +126,12 @@ for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 820 });
       await page.goto("/");
       await page.keyboard.press("Tab");
+      await expect(page.locator("summary")).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(
+        page.getByRole("button", { name: "Dark mode" }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
       const quantity = page.getByLabel("Quantity ordered");
       await expect(quantity).toBeFocused();
       await expect(quantity).toHaveCSS("outline-style", "solid");

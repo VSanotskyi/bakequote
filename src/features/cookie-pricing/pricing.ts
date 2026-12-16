@@ -11,7 +11,9 @@ export const pricingKeys = [
 ] as const;
 type PricingKey = (typeof pricingKeys)[number];
 export type PricingFields = Record<PricingKey, string>;
-export type PricingErrors = Partial<Record<PricingKey, string>>;
+type ErrorMessageKey =
+  "errOrdered" | "errYield" | "errMoney" | "errHours" | "errMargin";
+export type PricingErrors = Partial<Record<PricingKey, ErrorMessageKey>>;
 
 type PricingValues = {
   ordered: bigint;
@@ -58,14 +60,21 @@ function cents(value: string) {
   return amount ? (amount.numerator * 100n) / amount.denominator : null;
 }
 
-export function validatePricing(fields: PricingFields): Validation {
+export function validatePricing(
+  fields: PricingFields,
+  allowDecimalComma = false,
+): Validation {
+  // An optional single decimal comma is normalized before exact parsing.
+  // Mixed and repeated separators still fail decimal validation.
+  const numberText = (key: PricingKey) =>
+    allowDecimalComma ? fields[key].replace(",", ".") : fields[key];
   const ordered = positiveCount(fields.ordered);
   const yieldPerBatch = positiveCount(fields.yield);
-  const ingredients = cents(fields.ingredients);
-  const hours = decimal(fields.hours, 15);
-  const rate = cents(fields.rate);
-  const packaging = cents(fields.packaging);
-  const margin = decimal(fields.margin, 15);
+  const ingredients = cents(numberText("ingredients"));
+  const hours = decimal(numberText("hours"), 15);
+  const rate = cents(numberText("rate"));
+  const packaging = cents(numberText("packaging"));
+  const margin = decimal(numberText("margin"), 15);
 
   if (
     ordered !== null &&
@@ -92,19 +101,14 @@ export function validatePricing(fields: PricingFields): Validation {
   }
 
   const errors: PricingErrors = {};
-  if (ordered === null)
-    errors.ordered = "Enter a positive whole number of cookies.";
-  if (yieldPerBatch === null)
-    errors.yield = "Enter a positive whole number per batch.";
-  if (ingredients === null)
-    errors.ingredients = "Enter a dollar amount with up to two decimal places.";
-  if (hours === null) errors.hours = "Enter the total hours, such as 2.5.";
-  if (rate === null)
-    errors.rate = "Enter a dollar amount with up to two decimal places.";
-  if (packaging === null)
-    errors.packaging = "Enter a dollar amount with up to two decimal places.";
+  if (ordered === null) errors.ordered = "errOrdered";
+  if (yieldPerBatch === null) errors.yield = "errYield";
+  if (ingredients === null) errors.ingredients = "errMoney";
+  if (hours === null) errors.hours = "errHours";
+  if (rate === null) errors.rate = "errMoney";
+  if (packaging === null) errors.packaging = "errMoney";
   if (margin === null || margin.numerator >= 100n * margin.denominator)
-    errors.margin = "Enter a margin from 0% to less than 100%.";
+    errors.margin = "errMargin";
   return { ok: false, errors };
 }
 

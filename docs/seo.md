@@ -2,7 +2,7 @@
 
 ## Current state
 
-The static calculator at `/` exports a title, description, social sharing text, and `noindex, nofollow`. Playwright checks the metadata and worked example with JavaScript disabled. The preview has no canonical or `og:url`. Public deployment, production canonical, `robots.txt`, and `sitemap.xml` are pending.
+The calculator exports six static routes: English `/`, Ukrainian `/uk/`, Spanish `/es/`, French `/fr/`, German `/de/`, and Brazilian Portuguese `/pt-br/`. Each route sets its own HTML language, title, description, and social sharing text. All routes still have `noindex, nofollow`, including the current hosted build. The preview omits canonical URLs, `hreflang`, and `og:url`. The indexable public launch, production canonical URLs, `robots.txt`, and `sitemap.xml` are pending.
 
 ## Hosting and budget
 
@@ -28,9 +28,9 @@ To validate the static asset deployment locally without uploading it, run `pnpm 
 
 ## Launch page
 
-- Launch one English page, **Decorated Cookie Pricing Calculator**, at `/`. Give it one clear H1, a unique title and description, and explanatory copy visible in the exported HTML.
+- Launch one calculator per supported language, with English **Decorated Cookie Pricing Calculator** at `/`. Keep one clear H1, a localized title and description, and helpful text visible in the exported HTML. Do not add extra landing pages for keyword variations.
 - Publish the real anonymized example after validation. Show the inputs, quantities baked and quoted, and price breakdown according to [Product](product.md#pricing-rules). Label the [illustrative demo](product.md#illustrative-example) as a demo wherever it appears.
-- Serve a self-referencing absolute canonical URL on the confirmed production domain. Keep it consistent with the URL in `sitemap.xml` and the URLs used for navigation. [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- On the confirmed production domain, serve a self-referencing canonical for each indexable translation and use matching URLs in the sitemap and navigation. Before enabling indexing, add reciprocal `hreflang` (including self-references) with English as `x-default`. [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - Keep `noindex` on previews by default and exclude preview URLs from the production sitemap. For publicly reachable previews, leave them crawlable so crawlers can see `noindex`. [Google noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 - Add a page only when it serves a distinct search need and can provide substantial content of its own. Use Search Console and baker feedback to evaluate candidates within the $0 budget.
 
@@ -61,6 +61,6 @@ distinct need.
 - [ ] Complete the [launch prerequisites](#launch-prerequisites), then serve the export on the confirmed domain using the planned host.
 - [ ] Validate the public `/` on mobile and confirm HTTP 200, the completed calculator, a distinct title and description, and the visible anonymized example.
 - [ ] Check the production HTML for the self-referencing canonical. Confirm the response headers and HTML allow indexing on production and that the preview HTML still contains `noindex`.
-- [ ] Verify that `/robots.txt` allows crawling of the calculator and references the absolute sitemap URL. Verify that `/sitemap.xml` serves the canonical production URL and includes only public canonical pages. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- [ ] Verify that `/robots.txt` allows crawling of the calculator and references the absolute sitemap URL. Verify that `/sitemap.xml` serves the canonical production URL and includes only public canonical pages. Check each language’s canonical and reciprocal alternates. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 - [ ] Verify ownership of the actual domain in Search Console and submit the production sitemap. Inspect the canonical URL in URL Inspection, test the live page, and request indexing when ready. Check URL Inspection and Page Indexing after launch for indexing status and issues. [URL Inspection](https://support.google.com/webmasters/answer/9012289/)
 - [ ] In the Search Console Performance report, filter by the canonical page and review impressions, clicks, and search queries when data is available. Log observations to guide the [post-launch review](roadmap.md#improve-based-on-observed-use). [Search Console Performance](https://support.google.com/webmasters/answer/10268906)

@@ -92,3 +92,25 @@ describe("customer quote", () => {
     expect(formatUsd(900719925474099301n)).toBe("$9,007,199,254,740,993.01");
   });
 });
+
+it("preserves exact cents when parsing local decimals and rejects grouped amounts", () => {
+  const localized = {
+    ...example,
+    ingredients: "12,00",
+    hours: "3,0",
+    rate: "24,00",
+    packaging: "6,00",
+    margin: "20,0",
+  };
+  expect(validatePricing(localized).ok).toBe(false);
+  const parsed = validatePricing(localized, true);
+  if (!parsed.ok) throw new Error("Expected comma decimals to be valid");
+  expect(calculatePricing(parsed.values)).toEqual(price());
+  expect(validatePricing({ ...localized, rate: "1.234,56" }, true).ok).toBe(
+    false,
+  );
+  expect(validatePricing({ ...localized, rate: "1,234.56" }, true).ok).toBe(
+    false,
+  );
+  expect(formatUsd(14280n, "de")).toMatch(/142,80\sUSD/);
+});

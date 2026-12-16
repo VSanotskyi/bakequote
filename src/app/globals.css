@@ -30,26 +30,34 @@
 }
 
 :root {
-  --background: #faf4e8;
-  --foreground: #35231d;
-  --card: #fffcf7;
+  color-scheme: light dark;
+  --background: light-dark(#faf4e8, #211713);
+  --foreground: light-dark(#35231d, #fbedde);
+  --card: light-dark(#fffcf7, #2b1e19);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: #ac4528;
-  --primary-hover: #842f1b;
-  --primary-foreground: #ffffff;
-  --secondary: #f7e4d4;
+  --primary: light-dark(#ac4528, #f3a184);
+  --primary-hover: light-dark(#842f1b, #ffb89f);
+  --primary-foreground: light-dark(#ffffff, #291811);
+  --secondary: light-dark(#f7e4d4, #3d2a23);
   --secondary-foreground: var(--foreground);
-  --muted: #f2e9dd;
-  --muted-foreground: #6f5245;
+  --muted: light-dark(#f2e9dd, #33241e);
+  --muted-foreground: light-dark(#6f5245, #d6b5a3);
   --accent: var(--secondary);
   --accent-foreground: var(--foreground);
   --quote-surface: var(--secondary);
-  --destructive: #9a2f2f;
-  --border: #d7c5b6;
-  --input: #9a7968;
+  --destructive: light-dark(#9a2f2f, #ffadaa);
+  --border: light-dark(#d7c5b6, #594035);
+  --input: light-dark(#9a7968, #ad8c7a);
   --ring: var(--primary);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @layer base {
