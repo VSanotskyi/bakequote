@@ -23,6 +23,8 @@ src/
     pricing.ts
     quote.ts
     pricing.test.ts
+    recipe-storage.ts
+    recipe-storage.test.ts
   lib/utils.ts
 tests/e2e/home.spec.ts
 scripts/test-coverage.sh
@@ -36,19 +38,19 @@ tsconfig.typecheck.json
 .github/workflows/ci.yml
 ```
 
-The route layouts use `src/components/page-shell.tsx` for localized metadata and the document shell. Route pages call the shared calculator page. Each route loads only its message dictionary; the browser stores a manual theme preference, not order inputs. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest discovers co-located tests in `src/` and tests in `tests/unit/`.
+The route layouts use `src/components/page-shell.tsx` for localized metadata and the document shell. Route pages call the shared calculator page. Each route loads only its message dictionary; the browser stores a manual theme preference and, at the baker’s request, two recipe inputs. No order details are stored. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest discovers co-located tests in `src/` and tests in `tests/unit/`.
 
 ## Feature boundaries
 
 Split files as the feature grows around responsibilities with distinct callers, state, or tests. Follow [Product](product.md) for the calculator and quote contract.
 
-| Location                       | Responsibility                                                                                                                                                                        |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`                     | Routes, layouts, metadata, and page composition. Keep pricing formulas in the feature.                                                                                                |
-| `src/features/cookie-pricing/` | Field UI, calculator state, validation, pure calculations, and quote formatting. The local storage adapter belongs here when recipe templates ship. Keep unit tests beside the logic. |
-| `src/components/ui/`           | Shared shadcn/ui primitives and variants that use theme tokens. Keep domain rules and product copy in the consuming feature or route.                                                 |
-| `src/lib/`                     | Utilities shared across features or app responsibilities. Keep single-feature helpers in their feature.                                                                               |
-| `tests/e2e/`                   | User workflows and export smoke tests against built `out/`.                                                                                                                           |
+| Location                       | Responsibility                                                                                                                                                    |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                     | Routes, layouts, metadata, and page composition. Keep pricing formulas in the feature.                                                                            |
+| `src/features/cookie-pricing/` | Field UI, calculator state, validation, pure calculations, and quote formatting. The local recipe storage adapter belongs here. Keep unit tests beside the logic. |
+| `src/components/ui/`           | Shared shadcn/ui primitives and variants that use theme tokens. Keep domain rules and product copy in the consuming feature or route.                             |
+| `src/lib/`                     | Utilities shared across features or app responsibilities. Keep single-feature helpers in their feature.                                                           |
+| `tests/e2e/`                   | User workflows and export smoke tests against built `out/`.                                                                                                       |
 
 Keep the calculation layer independent of React, Next.js, the DOM, and `localStorage`. It receives validated values and returns deterministic results. Keep quote formatting separate from both calculation and UI. The formatter turns approved quote values into text, and the UI handles the clipboard interaction. See [Development](development.md#planned-calculator-tests) for test coverage and discovery.
 

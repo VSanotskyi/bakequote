@@ -37,7 +37,7 @@ Order name and pickup date are optional. All money inputs and outputs use USD, r
 
 ## Illustrative example
 
-This demo uses illustrative numbers. See the [launch prerequisites](seo.md#launch-prerequisites) for validation on a real anonymized order.
+This demo uses illustrative numbers, not a suggested rate or an actual order. **Try an example** fills the calculator, with confirmation before replacing entered inputs. **Clear example** returns to an empty form. Saving or using a recipe is unavailable while the example is active.
 
 | Item                            |   Value |
 | ------------------------------- | ------: |

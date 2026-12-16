@@ -2,7 +2,7 @@
 
 ## Now
 
-The static preview includes the calculator and quote copying. See the [README](../README.md) for the current project and checks.
+The static preview includes the calculator, quote copying, an interactive example, and a one-recipe template. See the [README](../README.md) for the current project and checks.
 
 ### Calculator and quote copying
 
@@ -10,11 +10,13 @@ The static preview includes the calculator and quote copying. See the [README](.
 
 - **Goal** - let a baker price a decorated-cookie order and copy a quote they can send.
 - **Scope** - implement the [calculator](product.md#calculator-inputs) and [customer quote](product.md#customer-quote) as separate reviewable changes if useful.
-- **Depends on** - the existing static foundation, the finalized [pricing rules](product.md#pricing-rules), and the approved [design direction](design.md). The [real-order validation step](seo.md#launch-prerequisites) is required for launch and can proceed alongside implementation.
+- **Depends on** - the existing static foundation, the finalized [pricing rules](product.md#pricing-rules), and the approved [design direction](design.md). Validation on real anonymized orders continues once the beta is in use.
 - **Ready when** - the [planned calculator tests](development.md#planned-calculator-tests) pass for calculation and copying, and the static build supports the workflow on mobile and with a keyboard.
-- **Deferred** - the recipe template follows this workflow.
+- **Demo** - the example is clearly labeled, can be cleared, and respects existing entries.
 
 ### Local recipe template
+
+**Status:** implemented in the static preview; not launched.
 
 - **Goal** - complete the MVP with the [recipe template](product.md#recipe-template).
 - **Scope** - add the Save recipe workflow and [versioned storage adapter](architecture.md#versioned-recipe-storage).
@@ -28,8 +30,8 @@ The static preview includes the calculator and quote copying. See the [README](.
 
 - **Goal** - verify that bakers can use the MVP and make the calculator discoverable from the [launch page](seo.md#launch-page).
 - **Scope** - review the workflow with bakers, confirm the [launch prerequisites](seo.md#launch-prerequisites), and publish via the [launch checklist](seo.md#launch-checklist).
-- **Depends on** - the finished MVP and the two launch prerequisites.
-- **Ready when** - bakers have walked through the workflow on a real anonymized order and the public page passes the [release checks](seo.md#launch-checklist).
+- **Depends on** - the finished MVP and confirmed production domain.
+- **Ready when** - the public beta passes the [release checks](seo.md#launch-checklist). Gather real anonymized orders from willing bakers during the beta, before using a case as evidence or publishing it.
 - **Deferred** - additional search landing pages, paid campaigns, and promotion that requires a budget.
 
 ## Later

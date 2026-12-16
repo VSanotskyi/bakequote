@@ -34,7 +34,7 @@ Map these roles to the existing shadcn theme variables in [globals.css](../src/a
 - At 768 px and above, show form left and quote right in a 3:2 grid with a 24 px gap. Below 768 px, use one column with the form first, then the quote; align DOM and tab order with that flow. Use stacked labels on narrow screens and do not put a sticky overlay over the form.
 - Group the inputs as **Batch**, **Labor**, and **Packaging & margin**. Put the units next to the relevant input or in its label. The subtitle, optional fields, values, and quote content must remain consistent with [Product](product.md).
 - Make the order total the strongest element in the quote card. Follow with per-cookie and per-dozen prices and production quantities. Keep any internal cost breakdown below the total and out of the copied customer quote.
-- Use the primary shadcn button style for **Copy quote**, with a text confirmation after success. The empty state explains what to enter; it must not imply a real price. Keep copying unavailable until there is a valid result; report clipboard failure without claiming success. **Save recipe** is a secondary action and arrives at its own [roadmap milestone](roadmap.md#local-recipe-template).
+- Use the primary shadcn button style for **Copy quote**, with a text confirmation after success. The empty state explains what to enter; it must not imply a real price. Keep copying unavailable until there is a valid result; report clipboard failure without claiming success. **Save recipe**, **Use saved recipe**, and **Try an example** use the shared secondary style. Identify the sample quote as illustrative and let the baker return to a blank form.
 
 ## UI acceptance checks
 
