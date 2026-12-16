@@ -151,3 +151,65 @@ for (const width of [320, 390, 1280]) {
     },
   );
 }
+
+test.describe("static SEO content", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("exports relevant search and sharing text without a preview canonical", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /price per cookie and per dozen/i,
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      heading + " | OvenBramble",
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute("content", /copy a customer quote/i);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary",
+    );
+    await expect(
+      page.locator('link[rel="canonical"], meta[property="og:url"]'),
+    ).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, nofollow",
+    );
+  });
+
+  test("shows the worked example after the calculator without JavaScript", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const guide = page.getByRole("region", {
+      name: "How to price decorated cookies",
+    });
+    await expect(guide).toBeVisible();
+    await expect(guide.getByText("Illustrative example (USD)")).toBeVisible();
+    await expect(guide).toContainText("72 baked");
+    await expect(guide).toContainText("$114");
+    await expect(guide).toContainText("$28.56 per dozen");
+    await expect(guide).toContainText("$142.80 for the order");
+    await expect(
+      page.getByRole("form", { name: "Order details" }),
+    ).toBeVisible();
+    expect(
+      await page
+        .locator("form")
+        .evaluate((form) =>
+          Boolean(
+            form.compareDocumentPosition(
+              document.getElementById("pricing-guide")!,
+            ) & Node.DOCUMENT_POSITION_FOLLOWING,
+          ),
+        ),
+    ).toBe(true);
+  });
+});

@@ -2,7 +2,7 @@
 
 ## Current state
 
-The static calculator at `/` exports a title, description, and `noindex, nofollow`. Playwright checks that `noindex` is present with JavaScript disabled. Public deployment, production canonical, `robots.txt`, and `sitemap.xml` are pending.
+The static calculator at `/` exports a title, description, social sharing text, and `noindex, nofollow`. Playwright checks the metadata and worked example with JavaScript disabled. The preview has no canonical or `og:url`. Public deployment, production canonical, `robots.txt`, and `sitemap.xml` are pending.
 
 ## Hosting and budget
 
@@ -15,6 +15,23 @@ The planned host is Cloudflare Workers Static Assets serving the Next.js export 
 - Serve a self-referencing absolute canonical URL on the confirmed production domain. Keep it consistent with the URL in `sitemap.xml` and the URLs used for navigation. [Google canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - Keep `noindex` on previews by default and exclude preview URLs from the production sitemap. For publicly reachable previews, leave them crawlable so crawlers can see `noindex`. [Google noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
 - Add a page only when it serves a distinct search need and can provide substantial content of its own. Use Search Console and baker feedback to evaluate candidates within the $0 budget.
+
+## Search intent
+
+Keep **decorated cookie pricing calculator** as the primary query for `/`.
+Use the same page to answer **how to price decorated cookies** and **what to
+charge per dozen**. These are steps in the same task, not separate launch pages.
+Keep the tool first and the worked example beneath it. Explain the jump to a new
+batch and show how the order total and price per dozen come from the same unit
+price. Do not publish a market price or imply that the illustrative example is a
+real order.
+
+For this pass, [Whisk Manager](https://whiskmanager.com/decorated-cookie-pricing-calculator)
+and [BakerInbox](https://bakerinbox.com/tools/cookie-pricing-calculator) confirmed
+that live calculators can satisfy this intent. That comparison does not
+establish search volume, ranking, or demand. After launch, use Search Console
+impressions and queries to decide whether a separate page would serve a
+distinct need.
 
 ## Launch prerequisites
 
