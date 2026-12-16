@@ -24,6 +24,42 @@ export default function HomePage() {
       </div>
 
       <CookieCalculator />
+
+      <section
+        id="pricing-guide"
+        aria-labelledby="pricing-guide-heading"
+        className="mt-8 max-w-prose border-t pt-6 md:mt-10"
+      >
+        <h2 id="pricing-guide-heading" className="text-xl font-semibold">
+          How to price decorated cookies
+        </h2>
+        <p className="mt-2">
+          Count the ingredients for every full batch, even if you bake more
+          cookies than the customer ordered. Include the time you spend
+          preparing, baking, and decorating, then add packaging for the order.
+        </p>
+        <h3 className="mt-4 font-semibold">Illustrative example (USD)</h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong>60 ordered, 72 baked.</strong> A batch yields 24 cookies, so
+            you need three batches.
+          </li>
+          <li>
+            <strong>$114 to make the order.</strong> Budget $36 for ingredients
+            (3 × $12), $72 for labor (3 hours × $24), and $6 for packaging.
+          </li>
+          <li>
+            <strong>$142.80 for the order.</strong> At a 20% target margin,
+            divide $114 by 0.80, then divide by 60 and round up to $2.38 per
+            cookie. That’s $28.56 per dozen.
+          </li>
+        </ul>
+        <p className="text-muted-foreground mt-4 text-sm/5">
+          Margin is the share of the selling price left after costs, not a
+          percentage added to cost. This example is not a suggested rate. The
+          calculator excludes taxes, delivery, and fees.
+        </p>
+      </section>
     </main>
   );
 }
