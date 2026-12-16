@@ -1,8 +1,8 @@
 # OvenBramble
 
-OvenBramble is a project for home bakers who price custom orders. The first planned calculator will help them price decorated cookies and copy a quote into a message to a customer.
+OvenBramble helps home bakers price orders for decorated cookies and copy a quote they can send to a customer.
 
-Today the repository contains a static landing page and browser smoke tests. The calculator, quote copying, recipe template, and public deployment are pending.
+The static preview includes the calculator and quote copying. Recipe templates and public deployment are pending.
 
 ## Run locally
 
@@ -27,9 +27,9 @@ pnpm typecheck
 pnpm test:all
 ```
 
-On Linux, use `pnpm exec playwright install --with-deps chromium` to install Chromium and its system dependencies. `pnpm test:all` runs unit test discovery, builds `out/` once, and runs Chromium against that export. Vitest currently finds zero unit tests. See the [development guide](docs/development.md) for individual commands and coverage behavior.
+On Linux, use `pnpm exec playwright install --with-deps chromium` to install Chromium and its system dependencies. `pnpm test:all` runs unit test discovery, builds `out/` once, and runs Chromium against that export. Vitest covers pricing, validation, and quote formatting. See the [development guide](docs/development.md) for individual commands and coverage behavior.
 
-The [pre-commit hook](.githooks/pre-commit) runs formatting, lint, and type checks. [GitHub Actions](.github/workflows/ci.yml) runs those checks after frozen install, then runs Vitest, builds the export once, installs Chromium, and runs the smoke tests against the export. The workflow runs on pull requests and pushes to `main`.
+The [pre-commit hook](.githooks/pre-commit) runs formatting, lint, and type checks. [GitHub Actions](.github/workflows/ci.yml) runs those checks after frozen install, then runs Vitest, builds the export once, installs Chromium, and runs the browser tests against the export. The workflow runs on pull requests and pushes to `main`.
 
 Use Conventional Commits in English. Start with an imperative subject, for example `feat: add ingredient costs` or `docs(seo): describe launch checks`.
 
@@ -37,7 +37,7 @@ Use Conventional Commits in English. Start with an imperative subject, for examp
 
 - [Product](docs/product.md) - MVP inputs, pricing rules, customer quote, and recipe template.
 - [Design](docs/design.md) - approved visual direction, tokens, and UI acceptance checks.
-- [Architecture](docs/architecture.md) - current tree and proposed calculator structure.
+- [Architecture](docs/architecture.md) - repository structure and boundaries for pricing, quotes, and storage.
 - [Roadmap](docs/roadmap.md) - stages, dependencies, and readiness criteria.
 - [SEO](docs/seo.md) - production and preview requirements, release checks, and Search Console.
 - [Development](docs/development.md) - code placement, dependencies, and PR checks.

@@ -2,7 +2,7 @@
 
 ## Current state
 
-The static `/` landing page exports a title, description, and `noindex, nofollow`. Playwright checks that `noindex` is present with JavaScript disabled. Public deployment, production canonical, `robots.txt`, and `sitemap.xml` are pending.
+The static calculator at `/` exports a title, description, and `noindex, nofollow`. Playwright checks that `noindex` is present with JavaScript disabled. Public deployment, production canonical, `robots.txt`, and `sitemap.xml` are pending.
 
 ## Hosting and budget
 

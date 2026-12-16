@@ -2,7 +2,7 @@
 
 ## Current repository
 
-OvenBramble uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The exported `/` is the landing page.
+OvenBramble uses Next.js App Router with strict TypeScript and the `@/*` alias for `src/`. [`next.config.ts`](../next.config.ts) enables static export to `out/`. The application tree and relevant tooling are below. The exported `/` serves the decorated-cookie pricing calculator.
 
 ```text
 src/
@@ -10,7 +10,15 @@ src/
     globals.css
     layout.tsx
     page.tsx
-  components/ui/card.tsx
+  components/ui/
+    button.tsx
+    card.tsx
+    input.tsx
+  features/cookie-pricing/
+    calculator.tsx
+    pricing.ts
+    quote.ts
+    pricing.test.ts
   lib/utils.ts
 tests/e2e/home.spec.ts
 scripts/test-coverage.sh
@@ -24,19 +32,19 @@ tsconfig.typecheck.json
 .github/workflows/ci.yml
 ```
 
-`layout.tsx` owns the current metadata and loads the Tailwind CSS theme. `page.tsx` composes the landing page with a shared Card and a Lucide icon. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest currently discovers `tests/unit/**/*.test.ts`, and there are zero unit test files.
+`layout.tsx` owns the current metadata and loads the Tailwind CSS theme. `page.tsx` composes the page and its calculator feature. `lib/utils.ts` re-exports `cn`. Playwright serves the built `out/` over local HTTP. Vitest discovers co-located tests in `src/` and tests in `tests/unit/`.
 
-## Target structure
+## Feature boundaries
 
-Create `src/features/cookie-pricing/` with the first calculator PR. Split files as the feature grows around responsibilities with distinct callers, state, or tests. Follow [Product](product.md) for the calculator and quote contract.
+Split files as the feature grows around responsibilities with distinct callers, state, or tests. Follow [Product](product.md) for the calculator and quote contract.
 
-| Location                       | Responsibility                                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`                     | Routes, layouts, metadata, and page composition. Keep pricing formulas in the feature.                                                      |
-| `src/features/cookie-pricing/` | Field UI, calculator state, validation, pure calculations, quote formatting, and a local storage adapter. Keep unit tests beside the logic. |
-| `src/components/ui/`           | Shared shadcn/ui primitives and variants that use theme tokens. Keep domain rules and product copy in the consuming feature or route.       |
-| `src/lib/`                     | Utilities shared across features or app responsibilities. Keep single-feature helpers in their feature.                                     |
-| `tests/e2e/`                   | User workflows and export smoke tests against built `out/`.                                                                                 |
+| Location                       | Responsibility                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`                     | Routes, layouts, metadata, and page composition. Keep pricing formulas in the feature.                                                                                                |
+| `src/features/cookie-pricing/` | Field UI, calculator state, validation, pure calculations, and quote formatting. The local storage adapter belongs here when recipe templates ship. Keep unit tests beside the logic. |
+| `src/components/ui/`           | Shared shadcn/ui primitives and variants that use theme tokens. Keep domain rules and product copy in the consuming feature or route.                                                 |
+| `src/lib/`                     | Utilities shared across features or app responsibilities. Keep single-feature helpers in their feature.                                                                               |
+| `tests/e2e/`                   | User workflows and export smoke tests against built `out/`.                                                                                                                           |
 
 Keep the calculation layer independent of React, Next.js, the DOM, and `localStorage`. It receives validated values and returns deterministic results. Keep quote formatting separate from both calculation and UI. The formatter turns approved quote values into text, and the UI handles the clipboard interaction. See [Development](development.md#planned-calculator-tests) for test coverage and discovery.
 
@@ -48,7 +56,7 @@ Keep state local to the feature. A universal baking engine, global store, databa
 
 ## Money at the calculation boundary
 
-Use exact arithmetic from decimal input parsing through the rounding boundary in [Product](product.md#pricing-rules). Represent whole cents as exact integers and preserve fractional intermediates such as labor cost and the margin adjustment with exact ratios until the product rule applies. Binary floating-point error must never move an amount across a cent boundary. Format the resulting money for display and for the quote after calculation.
+Use exact arithmetic from decimal input parsing through the rounding boundary in [Product](product.md#pricing-rules). Represent whole cents with BigInt (ES2020) and preserve fractional intermediates such as labor cost and the margin adjustment with exact ratios until the product rule applies. Binary floating-point error must never move an amount across a cent boundary. Format the resulting money for display and for the quote after calculation.
 
 ## Versioned recipe storage
 
