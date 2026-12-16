@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OvenBramble - Cake Pricing Calculator",
+  title: "Decorated Cookie Pricing Calculator | OvenBramble",
   description:
-    "OvenBramble is an upcoming cake pricing calculator for home bakers. Estimate ingredient and labor costs and turn them into a quote.",
+    "Calculate what to charge for decorated cookies using batch, labor, packaging, and margin. See your price per dozen and copy a customer quote.",
   robots: { index: false, follow: false },
 };
 

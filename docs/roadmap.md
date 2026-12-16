@@ -2,9 +2,11 @@
 
 ## Now
 
-The static foundation is in place. See the [README](../README.md) for the current project and checks.
+The static preview includes the calculator and quote copying. See the [README](../README.md) for the current project and checks.
 
 ### Calculator and quote copying
+
+**Status:** implemented in the static preview; not launched.
 
 - **Goal** - let a baker price a decorated-cookie order and copy a quote they can send.
 - **Scope** - implement the [calculator](product.md#calculator-inputs) and [customer quote](product.md#customer-quote) as separate reviewable changes if useful.

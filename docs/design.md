@@ -1,6 +1,6 @@
 # OvenBramble design: 01 / The Baker's Notebook
 
-**Approved direction:** concept 01 (The Baker's Notebook). Use this document as the implementation reference. The concept art is illustrative; the rules below take precedence over its placeholder layout and logo. The existing landing page still uses the neutral theme until the calculator UI is implemented.
+**Approved direction:** concept 01 (The Baker's Notebook). Use this document as the implementation reference. The concept art is illustrative; the rules below take precedence over its placeholder layout and logo.
 
 ## Brand and theme
 
@@ -39,6 +39,6 @@ Map these roles to the existing shadcn theme variables in [globals.css](../src/a
 ## UI acceptance checks
 
 - Reuse or extend shared shadcn primitives in [src/components/ui](../src/components/ui/); use existing Lucide icons. Do not style every button separately.
-- At 320 px, 390 px, and 1280 px, verify readable layout, no horizontal scrolling, and clear primary action. Aim for at least 44 px-high controls, visible keyboard focus, at least 4.5:1 contrast for normal text, and at least 3:1 for field boundaries and focus indicators against adjacent surfaces.
+- At 320 px, 390 px, and 1280 px, verify readable layout, no horizontal scrolling, and clear primary action. Aim for at least 44 px-high controls, visible keyboard focus, at least 4.5:1 contrast for normal text, and at least 3:1 for field boundaries and focus indicators against adjacent surfaces. Use an opaque focus outline, not a translucent ring.
 - Labels remain visible after entry. Connect errors to their fields, do not signal errors by color alone, and announce copy feedback without moving focus. Test empty, invalid, valid, and copied states in the browser.
 - Check the [illustrative example](product.md#illustrative-example) end to end: 60 ordered, 72 baked, $2.38 per cookie, $28.56 per dozen, and $142.80 total. The product rules, not the mockup, determine what is calculated and copied.

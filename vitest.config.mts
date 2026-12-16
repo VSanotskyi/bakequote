@@ -7,10 +7,11 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["tests/unit/**/*.test.ts"],
+    include: ["tests/unit/**/*.test.ts", "src/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/**/*.ts"],
+      exclude: ["src/**/*.test.ts"],
+      include: ["src/features/**/*.ts"],
       reporter: ["text", "html"],
     },
   },

@@ -4,7 +4,7 @@ Use the toolchain and local check order in the [README](../README.md#verify-chan
 
 ## Place new code
 
-- Keep route metadata and page composition in `src/app/`. Add calculator state, validation, and formulas to `src/features/cookie-pricing/` when that feature is implemented. Use client components where browser behavior requires them.
+- Keep route metadata and page composition in `src/app/`. Keep calculator state, validation, and formulas in `src/features/cookie-pricing/`. Use client components where browser behavior requires them.
 - Keep a component in its feature while it serves a single domain workflow. Extract a primitive when callers share a control's behavior, accessibility, or variants. Use Tailwind theme tokens, shadcn/ui variants, and Lucide icons.
 - Keep shared primitives in `src/components/ui/`. Use semantic elements, accessible names, visible focus, and keyboard interaction. Keep product copy and pricing rules with the feature.
 - Review existing dependencies and platform APIs first. If a new dependency fills a present need, check compatibility with the pinned toolchain and static export, review its license and maintenance, update `package.json` and `pnpm-lock.yaml` together, and verify a frozen install. Record why it is needed in the PR.
@@ -24,7 +24,7 @@ Use the toolchain and local check order in the [README](../README.md#verify-chan
 | `pnpm test:e2e`      | Serve an existing `out/` via Python 3 and run Chromium tests                                    |
 | `pnpm test:all`      | Run Vitest, build once, and run Chromium against that export                                    |
 
-The current unit suite is empty. `pnpm test:coverage` exits before collecting coverage. When running `pnpm test:e2e` on its own after a source change, run `pnpm build` first. Use `pnpm test:all` to run the complete current test workflow from the root.
+Unit tests are co-located with the calculator logic, and `pnpm test:coverage` measures the feature’s TypeScript logic. When running `pnpm test:e2e` on its own after a source change, run `pnpm build` first. Use `pnpm test:all` to run the complete current test workflow from the root.
 
 The [pre-commit hook](../.githooks/pre-commit) runs format, lint, and type checks. Before enabling it, check `git config --get-all core.hooksPath` and use `git rev-parse --git-path hooks` to locate the default hooks directory. If there is no configured path and the directory contains only sample hooks, use `git config --local core.hooksPath .githooks`. Keep custom hooks in place and call the versioned hook from the existing setup.
 
@@ -36,11 +36,11 @@ The [pre-commit hook](../.githooks/pre-commit) runs format, lint, and type check
 | UI      | Exercise important outcomes in Chromium against `out/`. Check a narrow mobile viewport and keyboard operation with visible focus for controls.                                           |
 | Release | Build the static export and verify the served page, metadata, and preview directives. For an SEO release, check the actual domain using the [launch checklist](seo.md#launch-checklist). |
 
-The current Chromium smoke tests cover HTTP 200, heading and title, a 320 px viewport, visible key copy without JavaScript, and preview `noindex`.
+Chromium checks the static page, preview `noindex`, calculator and clipboard behavior, keyboard focus, and mobile and desktop layouts.
 
 ## Planned calculator tests
 
-Use [Product](product.md) as the source for expected behavior. These cases belong to the implementation PRs. Update Vitest discovery and coverage to include tests beside the feature logic.
+Use [Product](product.md) as the source for expected behavior. Calculator and quote cases are covered by the co-located unit suite and static export browser tests. Recipe storage cases belong to the template milestone.
 
 | Layer                             | Scenario                                                                                                                                                                          |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
