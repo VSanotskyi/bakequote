@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Copy } from "lucide-react";
 import { interpolate, type Locale, type Messages } from "@/i18n/locales";
 import { Button } from "@/components/ui/button";
@@ -8,10 +8,29 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
   calculatePricing,
+  normalizeRecipeFields,
   validatePricing,
   type PricingFields,
 } from "./pricing";
 import { formatQuantity, formatQuote, formatUsd } from "./quote";
+
+import {
+  getRecipeSnapshot,
+  getServerRecipeSnapshot,
+  parseRecipe,
+  saveRecipe,
+  subscribeRecipe,
+} from "./recipe-storage";
+
+const example: PricingFields = {
+  ordered: "60",
+  yield: "24",
+  ingredients: "12",
+  hours: "3",
+  rate: "24",
+  packaging: "6",
+  margin: "20",
+};
 
 const empty: PricingFields = {
   ordered: "",
@@ -68,6 +87,19 @@ export function CookieCalculator({
     "idle",
   );
   const copyVersion = useRef(0);
+  const quantityInput = useRef<HTMLInputElement>(null);
+  const [isExample, setIsExample] = useState(false);
+  const [recipeStatus, setRecipeStatus] = useState<
+    "recipeSaved" | "recipeSaveFailed" | "recipeRestored" | null
+  >(null);
+  const storedRecipe = parseRecipe(
+    useSyncExternalStore(
+      subscribeRecipe,
+      getRecipeSnapshot,
+      getServerRecipeSnapshot,
+    ),
+  );
+  const recipe = normalizeRecipeFields(fields, locale !== "en");
 
   const validation = validatePricing(fields, locale !== "en");
   const result = validation.ok ? calculatePricing(validation.values) : null;
@@ -76,6 +108,31 @@ export function CookieCalculator({
   function resetCopyStatus() {
     copyVersion.current++;
     setCopyStatus("idle");
+  }
+
+  function toggleExample() {
+    if (
+      !isExample &&
+      (Object.values(fields).some((value) => value.trim()) || name || pickup) &&
+      !window.confirm(t.replaceWithExample)
+    )
+      return;
+
+    setFields(isExample ? empty : example);
+    setIsExample(!isExample);
+    setTouched({});
+    setName("");
+    setPickup("");
+    setRecipeStatus(null);
+    resetCopyStatus();
+    if (isExample) quantityInput.current?.focus();
+  }
+
+  function restoreRecipe() {
+    if (!storedRecipe) return;
+    setFields((previous) => ({ ...previous, ...storedRecipe }));
+    setRecipeStatus("recipeRestored");
+    resetCopyStatus();
   }
 
   async function copyQuote() {
@@ -97,9 +154,14 @@ export function CookieCalculator({
           noValidate
           onSubmit={(event) => event.preventDefault()}
         >
-          <h2 id="order-details" className="mb-6 text-xl font-semibold">
-            {t.orderDetails}
-          </h2>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="order-details" className="text-xl font-semibold">
+              {t.orderDetails}
+            </h2>
+            <Button type="button" variant="outline" onClick={toggleExample}>
+              {isExample ? t.clearExample : t.tryExample}
+            </Button>
+          </div>
           <div className="grid gap-6">
             {groups.map(({ title, fields: groupFields }) => (
               <fieldset key={title} className="min-w-0">
@@ -121,6 +183,7 @@ export function CookieCalculator({
                         </label>
                         <Input
                           id={id}
+                          ref={key === "ordered" ? quantityInput : undefined}
                           required
                           inputMode={mode}
                           autoComplete="off"
@@ -135,7 +198,12 @@ export function CookieCalculator({
                             }))
                           }
                           onChange={(event) => {
-                            setFields({ ...fields, [key]: event.target.value });
+                            const value = event.target.value;
+                            setFields((previous) => ({
+                              ...previous,
+                              [key]: value,
+                            }));
+                            setRecipeStatus(null);
                             resetCopyStatus();
                           }}
                         />
@@ -151,6 +219,45 @@ export function CookieCalculator({
                     );
                   })}
                 </div>
+                {title === "batch" && (
+                  <div className="mt-4">
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={!recipe || isExample}
+                        onClick={() => {
+                          if (recipe) {
+                            setRecipeStatus(
+                              saveRecipe(recipe)
+                                ? "recipeSaved"
+                                : "recipeSaveFailed",
+                            );
+                          }
+                        }}
+                      >
+                        {t.saveRecipe}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={!storedRecipe || isExample}
+                        onClick={restoreRecipe}
+                      >
+                        {t.useRecipe}
+                      </Button>
+                    </div>
+                    <p className="text-muted-foreground mt-2 text-sm/5">
+                      {t.recipeHint}
+                    </p>
+                    <p
+                      className={recipeStatus ? "mt-2 text-sm/5" : "sr-only"}
+                      aria-live="polite"
+                    >
+                      {recipeStatus ? t[recipeStatus] : ""}
+                    </p>
+                  </div>
+                )}
               </fieldset>
             ))}
             <fieldset className="min-w-0 border-t pt-4">
@@ -197,6 +304,14 @@ export function CookieCalculator({
           <h2 id="quote-heading" className="text-xl font-semibold">
             {t.quote}
           </h2>
+          <p
+            className={
+              isExample ? "text-muted-foreground text-sm/5" : "sr-only"
+            }
+            aria-live="polite"
+          >
+            {isExample ? t.exampleActive : ""}
+          </p>
           {result ? (
             <div className="grid min-w-0 gap-4 [overflow-wrap:anywhere]">
               {name.trim() && (

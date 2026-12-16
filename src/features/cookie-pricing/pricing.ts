@@ -60,6 +60,21 @@ function cents(value: string) {
   return amount ? (amount.numerator * 100n) / amount.denominator : null;
 }
 
+export type RecipeFields = Pick<PricingFields, "yield" | "ingredients">;
+
+export function normalizeRecipeFields(
+  fields: RecipeFields,
+  allowDecimalComma = false,
+): RecipeFields | null {
+  const yieldPerBatch = positiveCount(fields.yield);
+  const ingredients = fields.ingredients.trim();
+  const decimalText = allowDecimalComma
+    ? ingredients.replace(",", ".")
+    : ingredients;
+  if (yieldPerBatch === null || cents(decimalText) === null) return null;
+  return { yield: yieldPerBatch.toString(), ingredients: decimalText };
+}
+
 export function validatePricing(
   fields: PricingFields,
   allowDecimalComma = false,

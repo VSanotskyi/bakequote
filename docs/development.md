@@ -40,7 +40,7 @@ Chromium checks the static page, preview `noindex`, calculator and clipboard beh
 
 ## Planned calculator tests
 
-Use [Product](product.md) as the source for expected behavior. Calculator and quote cases are covered by the co-located unit suite and static export browser tests. Recipe storage cases belong to the template milestone.
+Use [Product](product.md) as the source for expected behavior. Calculator and quote cases are covered by the co-located unit suite and static export browser tests. Recipe storage is covered by co-located unit tests and static export browser tests.
 
 | Layer                             | Scenario                                                                                                                                                                          |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -49,7 +49,9 @@ Use [Product](product.md) as the source for expected behavior. Calculator and qu
 | Calculation                       | Check a value exactly on a cent boundary and one just above it. The exact amount stays unchanged, and the second amount advances to the next cent.                                |
 | Calculation                       | Verify that the per-dozen price and order total agree with the rounded unit price. Use the [illustrative example](product.md#illustrative-example) as a full calculation fixture. |
 | Quote formatting and browser flow | Check the expected quote with and without a pickup date, then verify the baker can calculate and copy with no saved recipe.                                                       |
-| Storage and browser flow          | Verify that saving and restoring applies only the [template fields](product.md#recipe-template) and leaves the other order inputs untouched.                                      |
+| Storage and browser flow          | Verify that saving and restoring applies only the [template fields](product.md#recipe-template), survives a reload, and leaves the other order inputs untouched.                  |
+
+Browser tests also cover the labeled example, cancellation before replacing current inputs, clearing the example, quoting when storage is blocked, and using the same USD recipe with different locales.
 
 ## PR readiness
 

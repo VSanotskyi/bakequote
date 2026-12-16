@@ -8,11 +8,11 @@ OvenBramble helps you price a custom order of decorated cookies. Enter your batc
 
 The calculator runs in your browser. No account is required, and order details aren't uploaded. Choose English, Ukrainian, Spanish, French, German, or Brazilian Portuguese. Prices stay in USD. The theme follows your device until you choose light or dark.
 
-**Status:** The calculator and quote copying are ready to try locally. The public launch and saved recipe templates are still ahead.
+**Status:** The static preview includes the calculator, quote copying, an interactive example, and one recipe template saved in the current browser. The public beta is pending.
 
 ## Try an example
 
-A customer orders **60 decorated cookies**. Your recipe yields **24 per batch**, so you bake three full batches (72 cookies) and quote the customer for 60.
+Select **Try an example** to load the illustrative numbers. A customer orders **60 decorated cookies**. Your recipe yields **24 per batch**, so you bake three full batches (72 cookies) and quote the customer for 60.
 
 | Example inputs          | Value            |
 | ----------------------- | ---------------- |
@@ -22,6 +22,8 @@ A customer orders **60 decorated cookies**. Your recipe yields **24 per batch**,
 | Target margin           | 20%              |
 
 The order costs **$114.00** to make. The calculator quotes **$2.38 per cookie**, **$28.56 per dozen**, or **$142.80 for the order**. These numbers illustrate the calculation, not a suggested rate. See the [pricing rules](docs/product.md#pricing-rules).
+
+**Save recipe** remembers only the yield per batch and ingredient cost per batch. **Use saved recipe** restores only those two fields. No order or customer details are saved.
 
 ## Run locally
 

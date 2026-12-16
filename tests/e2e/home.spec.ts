@@ -132,6 +132,10 @@ for (const width of [320, 390, 1280]) {
         page.getByRole("button", { name: "Dark mode" }),
       ).toBeFocused();
       await page.keyboard.press("Tab");
+      await expect(
+        page.getByRole("button", { name: "Try an example" }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
       const quantity = page.getByLabel("Quantity ordered");
       await expect(quantity).toBeFocused();
       await expect(quantity).toHaveCSS("outline-style", "solid");
@@ -218,4 +222,110 @@ test.describe("static SEO content", () => {
         ),
     ).toBe(true);
   });
+});
+
+test("loads the labeled example and lets the baker start a blank order", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByLabel("Quantity ordered").fill("50");
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await page.getByRole("button", { name: "Try an example" }).click();
+  await expect(page.getByLabel("Quantity ordered")).toHaveValue("50");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Try an example" }).press("Enter");
+  await expect(page.getByLabel("Quantity ordered")).toHaveValue("60");
+  await expect(
+    page.getByText("Example numbers, not a suggested rate."),
+  ).toBeVisible();
+  await expect(page.getByText("$142.80", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Copy quote" }).click();
+  await expect(page.getByRole("status")).toHaveText("Quote copied.");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+    "60 decorated cookies is $142.80",
+  );
+  await page.getByRole("button", { name: "Clear example" }).click();
+  await expect(page.getByLabel("Quantity ordered")).toBeEmpty();
+  await expect(page.getByRole("button", { name: "Copy quote" })).toBeDisabled();
+});
+
+test("saves one recipe, replaces it, and restores only recipe fields after reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const save = page.getByRole("button", { name: "Save recipe" });
+  const use = page.getByRole("button", { name: "Use saved recipe" });
+  await expect(save).toBeDisabled();
+  await expect(use).toBeDisabled();
+  await fillExample(page);
+  await page.getByLabel("Order name").fill("Private note");
+  await page.getByLabel("Pickup date").fill("2027-01-02");
+  await save.click();
+  await expect(page.getByText("Recipe saved in this browser.")).toBeVisible();
+  await page.getByLabel("Yield per batch").fill("30");
+  await page.getByLabel("Ingredient cost per batch").fill("18.25");
+  await save.click();
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("ovenbramble:cookie-recipe") ?? "null"),
+  );
+  expect(stored).toEqual({ version: 1, yield: "30", ingredients: "18.25" });
+  await page.reload();
+  await expect(page.getByLabel("Yield per batch")).toBeEmpty();
+  const nonRecipe = [
+    ["Quantity ordered", "51"],
+    ["Total labor time", "2.5"],
+    ["Hourly rate", "17"],
+    ["Total packaging cost", "7"],
+    ["Target margin", "10"],
+    ["Order name", "Another order"],
+    ["Pickup date", "2027-02-01"],
+  ];
+  for (const [label, value] of nonRecipe)
+    await page.getByLabel(label).fill(value);
+  await use.click();
+  await expect(page.getByLabel("Yield per batch")).toHaveValue("30");
+  await expect(page.getByLabel("Ingredient cost per batch")).toHaveValue(
+    "18.25",
+  );
+  for (const [label, value] of nonRecipe) {
+    await expect(page.getByLabel(label)).toHaveValue(value);
+  }
+});
+
+test("an unavailable recipe store does not block quoting", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get: () => {
+        throw new DOMException("Storage blocked", "SecurityError");
+      },
+    });
+  });
+  await page.goto("/");
+  await fillExample(page);
+  await page.getByRole("button", { name: "Save recipe" }).click();
+  await expect(
+    page.getByText("Couldn’t save the recipe in this browser."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Use saved recipe" }),
+  ).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Copy quote" })).toBeEnabled();
+});
+
+test("uses the same recipe across languages without changing the currency", async ({
+  page,
+}) => {
+  await page.goto("/de/");
+  await page.locator("#pricing-yield").fill("28");
+  await page.locator("#pricing-ingredients").fill("12,50");
+  await page.getByRole("button", { name: "Rezept speichern" }).click();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Use saved recipe" }).click();
+  await expect(page.getByLabel("Ingredient cost per batch")).toHaveValue(
+    "12.50",
+  );
+  await expect(page.getByLabel("Yield per batch")).toHaveValue("28");
 });
