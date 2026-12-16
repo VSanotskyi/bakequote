@@ -27,7 +27,7 @@ export function DateInput({
       data-slot="date-input-frame"
       className={cn(
         inputFrame,
-        "flex has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-aria-invalid:border-destructive",
+        "flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring has-aria-invalid:border-destructive",
         className,
       )}
     >
